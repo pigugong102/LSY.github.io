@@ -7,6 +7,8 @@
   <meta name="description" content="백엔드 개발자 이상엽의 포트폴리오 · PlanSlot · AI.MATCH · 비전-센서융합형 스마트자세교정기">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
@@ -79,7 +81,6 @@
     }
     @media(max-width:760px) { .hero { padding:64px 24px 48px; } }
 
-    .hero-left {}
     .hero-tag {
       display:inline-flex; align-items:center;
       padding:6px 14px; border-radius:100px;
@@ -89,13 +90,6 @@
       background: var(--surface);
       margin-bottom: 24px;
     }
-    .hero-tag-dot {
-      width:6px; height:6px; border-radius:50%;
-      background: #ef4444;
-      margin-right:8px;
-      animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-    }
-    @keyframes pulse-dot { 0% { box-shadow:0 0 0 0 rgba(239,68,68,.4); } 70% { box-shadow:0 0 0 6px rgba(239,68,68,0); } 100% { box-shadow:0 0 0 0 rgba(239,68,68,0); } }
 
     .hero h1 {
       font-size: clamp(64px, 12vw, 140px);
@@ -116,23 +110,6 @@
       max-width: 44ch;
       line-height: 1.7;
     }
-    .hero-actions {
-      margin-top: 36px;
-      display: flex; gap:12px; flex-wrap:wrap;
-    }
-    .btn {
-      display:inline-flex; align-items:center; gap:7px;
-      padding: 11px 22px; border-radius: 6px;
-      font-size: 14px; font-weight: 600; font-family: var(--sans);
-      cursor:pointer; border:none;
-      transition: transform .2s var(--ease), box-shadow .2s;
-      letter-spacing: -.01em;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-fill { background:var(--ink); color:#fff; box-shadow:0 2px 12px rgba(0,0,0,.15); }
-    .btn-fill:hover { box-shadow:0 6px 20px rgba(0,0,0,.2); }
-    .btn-ghost { background:transparent; color:var(--ink); border:1.5px solid var(--line) !important; border:none; }
-    .btn-ghost:hover { background: var(--line); }
 
     /* ─── DIVIDER ─────────────────────────────────────────── */
     .full-divider {
@@ -187,12 +164,6 @@
       margin-top: 6px;
       font-size:14px; color:var(--sub); font-weight:500;
     }
-    .about-bio {
-      margin-top: 20px;
-      font-size:14px; color:var(--sub); line-height:1.8;
-    }
-    .about-bio strong { color:var(--ink); font-weight:600; }
-
     .contact-rows { display:flex; flex-direction:column; gap:14px; }
     .contact-row { display:flex; flex-direction:column; gap:3px; }
     .contact-row-label { font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); }
@@ -458,11 +429,6 @@
     }
     @media(max-width:640px) { .project-header { grid-template-columns:1fr; padding:28px 24px; } }
 
-    .proj-num {
-      font-size:11px; font-weight:700; letter-spacing:.14em;
-      text-transform:uppercase; color:var(--muted);
-      margin-bottom:10px;
-    }
     .proj-title {
       font-size: clamp(32px, 4.5vw, 52px);
       font-weight:800; letter-spacing:-.05em; line-height:1.0;
@@ -569,27 +535,6 @@
       display: flex;
       flex-direction: column;
     }
-    .browser-header {
-      background: #f5f5f7;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-    }
-    .bh-dots { display: flex; gap: 6px; position: absolute; }
-    .bh-dots span { width: 10px; height: 10px; border-radius: 50%; background: #e5e5e5; }
-    .bh-dots span:nth-child(1) { background: #ff5f56; }
-    .bh-dots span:nth-child(2) { background: #ffbd2e; }
-    .bh-dots span:nth-child(3) { background: #27c93f; }
-    .bh-url { flex: 1; text-align: center; }
-    .bh-url-inner {
-      display: inline-block;
-      background: #fff; border-radius: 4px; padding: 4px 16px; font-size: 11px;
-      color: #777; border: 1px solid #ddd; font-family: var(--mono); min-width: 200px;
-    }
-    .bh-url-inner a { color: inherit; text-decoration: none; }
-    .bh-url-inner a:hover { text-decoration: underline; }
 
     .proj-preview img {
       width: 100%; display: block; object-fit: cover; object-position: top; transition: transform .4s var(--ease);
@@ -625,7 +570,6 @@
       padding-bottom: 8px;
       border-bottom: 3px solid var(--ink);
     }
-    .pd-text { font-size: 15px; color: var(--sub); line-height: 1.6; }
     
     .dtable { display: flex; flex-direction: column; gap: 24px; width: 100%; }
     .drow { display: flex; flex-direction: column; gap: 12px; }
@@ -745,29 +689,30 @@
       line-height: 1.8;
     }
 
-    /* ─── CONTACT FOOTER ──────────────────────────────────── */
-    .contact-footer {
-      background: var(--ink);
-      padding: 100px 32px;
-      text-align: center;
+    /* ─── MODALS & FOOTER ─────────────────────────────────── */
+    .doc-modal-overlay {
+      display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.4); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+      z-index:9999; align-items:center; justify-content:center;
+      opacity:0; transition:opacity 0.2s;
     }
-    .contact-footer .s-label { color: rgba(255,255,255,.4); }
-    .contact-footer .s-title { color:#fff; }
-    .contact-footer .s-desc { color:rgba(255,255,255,.55); margin:16px auto 40px; }
-    .contact-mail {
-      display:inline-flex; align-items:center; gap:12px;
-      font-size: clamp(18px, 3vw, 28px);
-      font-weight:700; letter-spacing:-.02em;
-      color:#fff; padding: 18px 36px;
-      border: 1.5px solid rgba(255,255,255,.2);
-      border-radius:8px;
-      transition: background .2s, border-color .2s, transform .2s;
+    .doc-modal-box {
+      background:#fff; width:90%; max-width:1200px; height:85%;
+      border-radius:16px; display:flex; flex-direction:column; overflow:hidden;
+      box-shadow:0 24px 48px rgba(0,0,0,0.2);
+      transform:translateY(20px); transition:transform 0.2s;
     }
-    .contact-mail:hover {
-      background: rgba(255,255,255,.08);
-      border-color: rgba(255,255,255,.4);
-      transform: translateY(-3px);
+    .doc-modal-header {
+      padding:16px 24px; border-bottom:1px solid var(--line);
+      display:flex; justify-content:space-between; align-items:center; background:#fafafa;
     }
+    .doc-modal-header h3 { margin:0; font-size:16px; font-weight:700; color:var(--ink); }
+    .doc-modal-close {
+      background:none; border:none; font-size:28px; cursor:pointer;
+      color:var(--muted); line-height:1; transition:color 0.2s;
+    }
+    .doc-modal-close:hover { color:#111; }
+    .doc-modal-frame { width:100%; height:100%; border:none; flex:1; background:#f9f9f9; }
     footer {
       background: var(--ink);
       border-top: 1px solid rgba(255,255,255,.07);
@@ -781,8 +726,7 @@
 
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
 
-      nav, .hero-actions, .nav-pdf, .contact-mail, .proj-link-btn,
-      .hero-scroll, footer .no-print { display:none !important; }
+      nav, .proj-link-btn { display:none !important; }
 
       body { background:#fff; color:#111; font-size:10pt; }
 
@@ -826,7 +770,6 @@
       .feature-item { font-size:10pt; }
       .proj-tag, .tech-tag { font-size:8pt; }
 
-      .contact-footer { display:none; }
       footer { display:none; }
 
       /* Show details content in PDF */
@@ -886,12 +829,12 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-left">
-    <div class="hero-tag rv">
+  <div>
+    <div class="hero-tag">
       Backend Developer
     </div>
-    <h1 class="rv d1">이상엽</h1>
-    <p class="hero-desc rv d2">
+    <h1>이상엽</h1>
+    <p class="hero-desc">
       Spring Boot 기반의 백엔드 시스템을 설계하고,
       실시간 통신부터 AI 연동까지
       안정적이고 확장 가능한 서비스를 만드는 개발자입니다.
@@ -904,17 +847,17 @@
 <!-- ABOUT -->
 <section id="about">
   <div class="wrap">
-    <div class="rv">
+    <div>
       <div class="s-label">ABOUT</div>
       <h2 class="s-title">개발자 소개</h2>
       <p class="s-desc">Java와 Spring 생태계를 중심으로 백엔드 서비스를 개발합니다.</p>
     </div>
 
-    <div class="about-layout rv d1">
+    <div class="about-layout">
       <div class="about-cell">
         <div class="about-cell-label">프로필</div>
         <div class="profile-header">
-          <img src="images/profile.jpg" alt="이상엽 프로필 사진" class="profile-photo">
+          <img src="images/profile.jpg" alt="이상엽 프로필 사진" class="profile-photo" fetchpriority="high">
           <div>
             <div class="about-name">이상엽 <span style="font-size:14px; font-weight:600; color:var(--sub); margin-left:4px; letter-spacing:0;">(LEE SANG YEOP)</span></div>
             <div class="about-role">Backend Developer</div>
@@ -933,9 +876,9 @@
           <div class="contact-row">
             <span class="contact-row-label">GitHub</span>
             <span class="contact-row-value" style="display:flex; flex-direction:column; gap:4px;">
-              <a href="https://github.com/Clutch-team-project/Sports-predict-live/tree/develop" target="_blank" style="color:var(--accent2);">[AI.MATCH] GitHub - Clutch-team-project</a>
-              <a href="https://github.com/endy7540/PlanSlot/tree/develop" target="_blank" style="color:var(--accent2);">[PlanSlot] GitHub - endy7540</a>
-              <a href="https://github.com/pigugong102/SCV-CORE" target="_blank" style="color:var(--accent2);">[비전-센서융합형 스마트자세교정기] GitHub - pigugong102</a>
+              <a href="https://github.com/Clutch-team-project/Sports-predict-live/tree/develop" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);">[AI.MATCH] GitHub - Clutch-team-project</a>
+              <a href="https://github.com/endy7540/PlanSlot/tree/develop" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);">[PlanSlot] GitHub - endy7540</a>
+              <a href="https://github.com/pigugong102/SCV-CORE" target="_blank" rel="noopener noreferrer" style="color:var(--accent2);">[비전-센서융합형 스마트자세교정기] GitHub - pigugong102</a>
             </span>
           </div>
         </div>
@@ -972,7 +915,7 @@
     </div>
 
     <!-- INTRO / STRENGTHS / VALUES -->
-    <div class="about-story-box rv d2">
+    <div class="about-story-box">
       <div class="story-hero">
         <div class="about-cell-label" style="border-bottom:none; padding-bottom:0; margin-bottom:12px;">INTRODUCTION &amp; VALUES · 소개 및 개발 가치관</div>
         <h3 class="story-headline">오류가 발생해도 사용자 경험과 데이터 정합성이 <span style="color:var(--accent);">흔들리지 않는 백엔드</span>를 만듭니다.</h3>
@@ -1031,12 +974,12 @@
     </div>
 
     <!-- TECH STACK -->
-    <div id="skills" style="margin-top:56px; scroll-margin-top:80px;" class="rv d2">
+    <div id="skills" style="margin-top:56px; scroll-margin-top:80px;">
       <div class="s-label">SKILLS</div>
       <h2 class="s-title">기술 스택</h2>
       <p class="s-desc">프로젝트에 활용하는 핵심 기술과 실제 적용 경험입니다.</p>
     </div>
-    <div class="tech-layout rv d3">
+    <div class="tech-layout">
       <div class="tech-cell">
         <div class="tech-cell-cat">Backend</div>
         <div class="tech-tags">
@@ -1112,28 +1055,28 @@
 <!-- PROJECTS -->
 <section id="projects">
   <div class="wrap">
-    <div class="rv">
+    <div>
       <div class="s-label">PROJECTS</div>
       <h2 class="s-title">진행한 프로젝트</h2>
       <p class="s-desc">직접 설계하고 개발한 프로젝트입니다.</p>
     </div>
 
     <!-- PROJECT 1 -->
-    <div class="project-block rv d1">
+    <div class="project-block">
       <div class="project-header">
         <div>
           <div class="proj-title">PlanSlot</div>
           <div class="proj-subtitle">그룹 일정 관리 플랫폼 &nbsp;·&nbsp; 4인 팀 &nbsp;·&nbsp; 2026.07</div>
         </div>
         <div style="text-align: right; font-size: 13.5px; color: var(--sub); line-height: 1.6;">
-          <div style="margin-bottom: 6px;"><a href="http://13.209.22.21.nip.io:8181/planslot" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">http://13.209.22.21.nip.io:8181/planslot</a></div>
+          <div style="margin-bottom: 6px;"><a href="http://13.209.22.21.nip.io:8181/planslot" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">http://13.209.22.21.nip.io:8181/planslot</a></div>
           <div>관리자 : [ ID : admin / PW : admin ]</div>
           <div>일반 사용자 : [ ID : user01 / PW : Qwer1234! ]</div>
         </div>
       </div>
       <div class="proj-preview">
         <div class="browser-window" style="padding-top: 0;">
-          <img src="images/planslot.png" alt="PlanSlot 사이트 미리보기">
+          <img src="images/planslot.png" alt="PlanSlot 사이트 미리보기" decoding="async">
         </div>
       </div>
       <div class="project-body">
@@ -1184,11 +1127,11 @@
           </div>
           <div class="proj-stack-label">링크</div>
           <div class="proj-link-btns">
-            <a href="https://github.com/endy7540/PlanSlot/tree/develop" target="_blank" class="proj-link-btn">
+            <a href="https://github.com/endy7540/PlanSlot/tree/develop" target="_blank" rel="noopener noreferrer" class="proj-link-btn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
-            <a href="http://13.209.22.21.nip.io:8181/planslot" target="_blank" class="proj-link-btn outline">
+            <a href="http://13.209.22.21.nip.io:8181/planslot" target="_blank" rel="noopener noreferrer" class="proj-link-btn outline">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               바로가기
             </a>
@@ -1258,7 +1201,7 @@
               <div class="drow">
                 <div class="k" style="padding-top:10px;">시스템 아키텍처</div>
                 <div class="v">
-                  <img src="docs/planslot/시스템아키텍처.png" alt="PlanSlot 시스템 아키텍처" class="zoom-img" onclick="openImageModal(this.src)">
+                  <img src="docs/planslot/시스템아키텍처.png" alt="PlanSlot 시스템 아키텍처" class="zoom-img" decoding="async" onclick="openImageModal(this.src)">
                 </div>
               </div>
             </div>
@@ -1282,7 +1225,7 @@
               <div class="drow">
                 <div class="k" style="padding-top:10px;">ERD</div>
                 <div class="v">
-                  <img src="docs/planslot/erd.png" alt="PlanSlot ERD" class="zoom-img" onclick="openImageModal(this.src)">
+                  <img src="docs/planslot/erd.png" alt="PlanSlot ERD" class="zoom-img" decoding="async" onclick="openImageModal(this.src)">
                 </div>
               </div>
             </div>
@@ -1341,21 +1284,21 @@
     </div>
 
     <!-- PROJECT 2 -->
-    <div class="project-block rv d2">
+    <div class="project-block">
       <div class="project-header">
         <div>
           <div class="proj-title">AI.MATCH</div>
           <div class="proj-subtitle">스포츠 실시간 예측 커뮤니티 &nbsp;·&nbsp; 4인 팀 &nbsp;·&nbsp; 2026.05 ~ 2026.06</div>
         </div>
         <div style="text-align: right; font-size: 13.5px; color: var(--sub); line-height: 1.6;">
-          <div style="margin-bottom: 6px;"><a href="http://43.201.107.175:9090" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">http://43.201.107.175:9090</a></div>
+          <div style="margin-bottom: 6px;"><a href="http://43.201.107.175:9090" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">http://43.201.107.175:9090</a></div>
           <div>관리자 : [ ID : admin / PW : asdf1234 ]</div>
           <div>일반 사용자 : [ ID : user01 / PW : asdf1234 ]</div>
         </div>
       </div>
       <div class="proj-preview">
         <div class="browser-window" style="padding-top: 0;">
-          <img src="images/sports.png" alt="AI.MATCH 사이트 미리보기">
+          <img src="images/sports.png" alt="AI.MATCH 사이트 미리보기" decoding="async">
         </div>
       </div>
       <div class="project-body">
@@ -1407,11 +1350,11 @@
           </div>
           <div class="proj-stack-label">링크</div>
           <div class="proj-link-btns">
-            <a href="https://github.com/Clutch-team-project/Sports-predict-live/tree/develop" target="_blank" class="proj-link-btn">
+            <a href="https://github.com/Clutch-team-project/Sports-predict-live/tree/develop" target="_blank" rel="noopener noreferrer" class="proj-link-btn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
-            <a href="http://43.201.107.175:9090" target="_blank" class="proj-link-btn outline">
+            <a href="http://43.201.107.175:9090" target="_blank" rel="noopener noreferrer" class="proj-link-btn outline">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
               바로가기
             </a>
@@ -1500,7 +1443,7 @@
                 <div class="k" style="padding-top:10px;">ERD</div>
                 <div class="v">
                   <div style="margin-bottom:12px; font-size:14px; color:var(--sub);">User, Match, Team, Prediction, Comment 등 다종목 스포츠 처리를 위한 다대다 및 정규화 기반 핵심 테이블 설계</div>
-                  <img src="docs/aimatch/Project%20ERD.png" alt="AI.MATCH ERD" class="zoom-img" onclick="openImageModal(this.src)">
+                  <img src="docs/aimatch/Project%20ERD.png" alt="AI.MATCH ERD" class="zoom-img" decoding="async" onclick="openImageModal(this.src)">
                 </div>
               </div>
             </div>
@@ -1546,12 +1489,12 @@
     </div>
 
     <!-- SUB PROJECT -->
-    <div class="sub-proj-header rv d2">
+    <div class="sub-proj-header">
       <div class="s-label">SUB PROJECT</div>
       <h3 class="sub-proj-heading">학과 서브 프로젝트</h3>
     </div>
 
-    <div class="project-block sub-project rv d3">
+    <div class="project-block sub-project">
       <div class="project-header">
         <div>
           <div class="proj-title">비전-센서융합형 스마트자세교정기</div>
@@ -1597,7 +1540,7 @@
           </div>
           <div class="proj-stack-label">링크</div>
           <div class="proj-link-btns">
-            <a href="https://github.com/pigugong102/SCV-CORE" target="_blank" class="proj-link-btn">
+            <a href="https://github.com/pigugong102/SCV-CORE" target="_blank" rel="noopener noreferrer" class="proj-link-btn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
               GitHub
             </a>
@@ -1614,13 +1557,13 @@
 <!-- VISION -->
 <section id="vision">
   <div class="wrap">
-    <div class="rv">
+    <div>
       <div class="s-label">GROWTH &amp; VISION</div>
       <h2 class="s-title">앞으로의 성장 방향</h2>
       <p class="s-desc">프로젝트에서 쌓은 역량을 기반으로 다음과 같이 성장하겠습니다.</p>
     </div>
 
-    <div class="vision-grid rv d1">
+    <div class="vision-grid">
       <div class="vision-card">
         <div class="vision-num">01</div>
         <h3 class="vision-title">도메인 이해와 공학적 기본기 확립</h3>
@@ -1649,9 +1592,25 @@
   </div>
 </section>
 
-<footer style="background:var(--ink);border-top:1px solid rgba(255,255,255,.07);text-align:center;padding:24px;font-size:12px;color:rgba(255,255,255,.25);">
+<footer>
   <p>© 2026 이상엽 &nbsp;&middot;&nbsp; Backend Developer</p>
 </footer>
+
+<!-- Document Modal -->
+<div id="docModal" class="doc-modal-overlay" onclick="if (event.target === this) closeDocModal()">
+  <div class="doc-modal-box">
+    <div class="doc-modal-header">
+      <h3 id="docModalTitle">문서 보기</h3>
+      <button onclick="closeDocModal()" class="doc-modal-close">&times;</button>
+    </div>
+    <iframe id="docModalFrame" class="doc-modal-frame" src=""></iframe>
+  </div>
+</div>
+
+<div class="image-modal-overlay" id="imageModalOverlay" onclick="closeImageModal()">
+  <div class="image-modal-close">&times;</div>
+  <img id="imageModalImg" class="image-modal-content" src="" alt="Zoomed Image" onclick="toggleZoom(event)">
+</div>
 
 <script>
   // Ensure details are open on print
@@ -1664,87 +1623,73 @@
       if (e.matches) openAllDetailsForPrint();
     });
   }
-</script>
 
-<!-- Document Modal -->
-<div id="docModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.4); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; opacity:0; transition:opacity 0.2s;">
-  <div style="background:#fff; width:90%; max-width:1200px; height:85%; border-radius:16px; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 24px 48px rgba(0,0,0,0.2); transform:translateY(20px); transition:transform 0.2s;">
-    <div style="padding:16px 24px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; background:#fafafa;">
-      <h3 id="docModalTitle" style="margin:0; font-size:16px; font-weight:700; color:var(--ink);">문서 보기</h3>
-      <button onclick="closeDocModal()" style="background:none; border:none; font-size:28px; cursor:pointer; color:var(--muted); line-height:1; transition:color 0.2s;" onmouseover="this.style.color='#111'" onmouseout="this.style.color='var(--muted)'">&times;</button>
-    </div>
-    <iframe id="docModalFrame" src="" style="width:100%; height:100%; border:none; flex:1; background:#f9f9f9;"></iframe>
-  </div>
-</div>
+  // Cached modal elements
+  const docModal = document.getElementById('docModal');
+  const docModalTitle = document.getElementById('docModalTitle');
+  const docModalFrame = document.getElementById('docModalFrame');
+  const imageModalOverlay = document.getElementById('imageModalOverlay');
+  const imageModalImg = document.getElementById('imageModalImg');
 
-<div class="image-modal-overlay" id="imageModalOverlay" onclick="closeImageModal()">
-  <div class="image-modal-close">&times;</div>
-  <img id="imageModalImg" class="image-modal-content" src="" alt="Zoomed Image" onclick="toggleZoom(event)">
-</div>
-
-<script>
-function openImageModal(src) {
-  const overlay = document.getElementById('imageModalOverlay');
-  const img = document.getElementById('imageModalImg');
-  img.src = src;
-  img.classList.remove('zoomed');
-  overlay.style.display = 'flex';
-  void overlay.offsetWidth;
-  overlay.classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeImageModal() {
-  const overlay = document.getElementById('imageModalOverlay');
-  overlay.classList.remove('show');
-  setTimeout(() => {
-    overlay.style.display = 'none';
-    document.body.style.overflow = '';
-  }, 300);
-}
-function toggleZoom(event) {
-  event.stopPropagation();
-  const img = document.getElementById('imageModalImg');
-  img.classList.toggle('zoomed');
-  if (img.classList.contains('zoomed')) {
-    // Keep it centered or top-left depending on size, overflow will handle scroll
-    document.getElementById('imageModalOverlay').style.display = 'block'; 
-    document.getElementById('imageModalOverlay').style.padding = '40px'; 
-  } else {
-    document.getElementById('imageModalOverlay').style.display = 'flex';
-    document.getElementById('imageModalOverlay').style.padding = '0';
+  function openImageModal(src) {
+    imageModalImg.src = src;
+    imageModalImg.classList.remove('zoomed');
+    imageModalOverlay.style.display = 'flex';
+    imageModalOverlay.style.padding = '0';
+    void imageModalOverlay.offsetWidth;
+    imageModalOverlay.classList.add('show');
+    document.body.style.overflow = 'hidden';
   }
-}
-
-function openDocModal(url, title) {
-  document.getElementById('docModalTitle').innerText = title;
-  document.getElementById('docModalFrame').src = url;
-  const modal = document.getElementById('docModal');
-  modal.style.display = 'flex';
-  setTimeout(() => {
-    modal.style.opacity = '1';
-    modal.children[0].style.transform = 'translateY(0)';
-  }, 10);
-}
-function closeDocModal() {
-  const modal = document.getElementById('docModal');
-  modal.style.opacity = '0';
-  modal.children[0].style.transform = 'translateY(20px)';
-  setTimeout(() => {
-    modal.style.display = 'none';
-    document.getElementById('docModalFrame').src = '';
-  }, 200);
-}
-document.addEventListener('keydown', function(event) {
-  if (event.key === 'Escape') {
-    if (document.getElementById('docModal').style.display === 'flex') {
-      closeDocModal();
-    }
-    const overlay = document.getElementById('imageModalOverlay');
-    if (overlay.style.display === 'flex' || overlay.style.display === 'block') {
-      closeImageModal();
+  function closeImageModal() {
+    imageModalOverlay.classList.remove('show');
+    setTimeout(() => {
+      imageModalOverlay.style.display = 'none';
+      imageModalOverlay.style.padding = '0';
+      document.body.style.overflow = '';
+    }, 300);
+  }
+  function toggleZoom(event) {
+    event.stopPropagation();
+    imageModalImg.classList.toggle('zoomed');
+    if (imageModalImg.classList.contains('zoomed')) {
+      imageModalOverlay.style.display = 'block';
+      imageModalOverlay.style.padding = '40px';
+    } else {
+      imageModalOverlay.style.display = 'flex';
+      imageModalOverlay.style.padding = '0';
     }
   }
-});
+
+  function openDocModal(url, title) {
+    docModalTitle.innerText = title;
+    docModalFrame.src = url;
+    docModal.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      docModal.style.opacity = '1';
+      docModal.children[0].style.transform = 'translateY(0)';
+    }, 10);
+  }
+  function closeDocModal() {
+    docModal.style.opacity = '0';
+    docModal.children[0].style.transform = 'translateY(20px)';
+    setTimeout(() => {
+      docModal.style.display = 'none';
+      docModalFrame.src = '';
+      document.body.style.overflow = '';
+    }, 200);
+  }
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      if (docModal.style.display === 'flex') {
+        closeDocModal();
+      }
+      if (imageModalOverlay.style.display === 'flex' || imageModalOverlay.style.display === 'block') {
+        closeImageModal();
+      }
+    }
+  });
 </script>
 
 </body>
