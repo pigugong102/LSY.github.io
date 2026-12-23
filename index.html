@@ -1571,27 +1571,27 @@
           <div class="proj-title">비전-센서융합형 스마트자세교정기</div>
           <div class="proj-subtitle">AI 기반 실시간 자세 교정 모니터링 시스템 (앱: AlignCare) &nbsp;·&nbsp; 4인 팀 &nbsp;·&nbsp; 2026.10 ~ 2026.11</div>
         </div>
-        <span class="proj-badge blue">학과 프로젝트 · AI 비전 코어</span>
+        <span class="proj-badge blue">학과 프로젝트 · AI 비전·교차 검증</span>
       </div>
       <div class="project-body">
         <div class="proj-desc-cell">
           <p class="proj-desc">
-            웹캠 영상과 하드웨어 센서를 결합해 거북목과 상체 기울기를 실시간으로 감지하고,
+            웹캠 영상과 웨어러블 센서를 결합해 거북목과 상체 기울기를 실시간으로 감지하고,
             자세 점수화·통계·교정 알림을 제공하는 <strong>컴퓨터전자공학과 팀 프로젝트</strong>입니다.
-            Python AI 비전 엔진 개발과 다중 PC 배포 환경 구성을 담당했습니다.
+            Python 기반 AI 비전 엔진과 비전–센서 교차 검증 로직을 담당했습니다.
           </p>
           <div class="feature-list">
             <div class="feature-item">
               <div class="fi-marker blue"><div class="fi-marker-inner"></div></div>
-              <div><b>실시간 자세 판별 AI 엔진:</b> OpenCV·MediaPipe·ONNX Runtime(RTMPose) 기반으로 관절·얼굴 키포인트를 추적해 거북목과 어깨 들림을 분리 판별</div>
+              <div><b>실시간 자세 추적 및 노이즈 보정 (AI 비전 엔진):</b> OpenCV·MediaPipe·ONNX Runtime(RTMPose) 기반으로 관절·얼굴 키포인트를 추적하고, 좌표 필터링(EMA·One-Euro)과 배경 인원 마스킹으로 추적 안정성 확보</div>
             </div>
             <div class="feature-item">
               <div class="fi-marker blue"><div class="fi-marker-inner"></div></div>
-              <div><b>스트리밍 및 백엔드·센서 연동:</b> Flask MJPEG 실시간 영상 스트리밍, ESP32 블루투스 센서 교차 검증 및 Spring Boot·Firebase 자세 로그/통계 API 연동</div>
+              <div><b>영점 캘리브레이션 및 자세 분석:</b> 사용자별 정상 자세 기준을 측정해 거북목과 어깨 들림을 분리 판별하고, 민감도 설정 및 시간 누적 상태 버퍼로 순간 움직임에 의한 오탐 방지</div>
             </div>
             <div class="feature-item">
               <div class="fi-marker blue"><div class="fi-marker-inner"></div></div>
-              <div><b>단독 실행파일 패키징 및 배포 자동화:</b> PyInstaller 비전 코어(scv-core.exe) 패키징, 한글 경로 실행 시 MediaPipe 캐시 우회 로직 및 다중 PC 배포 스크립트(package-app.bat) 구성</div>
+              <div><b>비전–센서 실시간 교차 검증:</b> 웹캠 비전 판정과 ESP32 IMU 웨어러블 센서의 기울기(Pitch) 데이터를 교차 검증해 거북목·허리 굽힘을 정밀 구분하고, 추상 센서 인터페이스로 실물·가상(Mock) 테스트 환경 통합</div>
             </div>
           </div>
         </div>
@@ -1608,7 +1608,6 @@
             <span class="proj-tag">MariaDB</span>
             <span class="proj-tag">Firebase</span>
             <span class="proj-tag">ESP32</span>
-            <span class="proj-tag">PyInstaller</span>
           </div>
           <div class="proj-stack-label">링크</div>
           <div class="proj-link-btns">
