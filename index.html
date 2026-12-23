@@ -86,12 +86,9 @@
     .hero {
       max-width: 1200px; margin: 0 auto;
       padding: 96px 32px 80px;
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 48px;
-      align-items: flex-end;
+      display: block;
     }
-    @media(max-width:760px) { .hero { grid-template-columns:1fr; padding:64px 24px 48px; } }
+    @media(max-width:760px) { .hero { padding:64px 24px 48px; } }
 
     .hero-left {}
     .hero-tag {
@@ -147,20 +144,6 @@
     .btn-fill:hover { box-shadow:0 6px 20px rgba(0,0,0,.2); }
     .btn-ghost { background:transparent; color:var(--ink); border:1.5px solid var(--line) !important; border:none; }
     .btn-ghost:hover { background: var(--line); }
-
-    .hero-right {
-      text-align: right;
-      padding-bottom: 8px;
-    }
-    @media(max-width:760px) { .hero-right { text-align:left; } }
-    .hero-stat { margin-bottom:20px; }
-    .hero-stat-num {
-      font-size: 48px; font-weight: 800;
-      letter-spacing: -.04em; color: var(--ink);
-      line-height:1;
-    }
-    .hero-stat-num span { color: var(--accent); }
-    .hero-stat-label { font-size: 12px; color: var(--muted); font-weight:500; margin-top:4px; letter-spacing:.04em; }
 
     /* ─── DIVIDER ─────────────────────────────────────────── */
     .full-divider {
@@ -819,8 +802,6 @@
         display: block;
       }
       .hero h1 { font-size: 48pt; }
-      .hero-right { display:flex; gap:24pt; margin-top:12pt; }
-      .hero-stat-num { font-size:28pt; }
 
       section { padding: 16pt 0; }
       .wrap { padding: 0; max-width:100%; }
@@ -929,16 +910,6 @@
       실시간 통신부터 AI 연동까지
       안정적이고 확장 가능한 서비스를 만드는 개발자입니다.
     </p>
-  </div>
-  <div class="hero-right rv d2">
-    <div class="hero-stat">
-      <div class="hero-stat-num">3</div>
-      <div class="hero-stat-label">프로젝트</div>
-    </div>
-    <div class="hero-stat">
-      <div class="hero-stat-num">5<span>+</span></div>
-      <div class="hero-stat-label">핵심 기술</div>
-    </div>
   </div>
 </div>
 
