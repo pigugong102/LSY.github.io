@@ -71,17 +71,6 @@
     .nav-link:hover { color: var(--ink); background: var(--line); }
     @media(max-width:600px) { .nav-link { display:none; } }
 
-    /* ─── REVEAL ──────────────────────────────────────────── */
-    .rv {
-      opacity:0; transform:translateY(28px);
-      transition: opacity .75s var(--ease), transform .75s var(--ease);
-    }
-    .rv.on { opacity:1; transform:none; }
-    .rv.d1 { transition-delay:.08s; }
-    .rv.d2 { transition-delay:.16s; }
-    .rv.d3 { transition-delay:.24s; }
-    .rv.d4 { transition-delay:.32s; }
-
     /* ─── HERO ────────────────────────────────────────────── */
     .hero {
       max-width: 1200px; margin: 0 auto;
@@ -840,9 +829,6 @@
       .contact-footer { display:none; }
       footer { display:none; }
 
-      /* Ensure scroll-reveal elements are always visible in PDF */
-      .rv { opacity: 1 !important; transform: none !important; }
-
       /* Show details content in PDF */
       .proj-details > summary { padding: 10pt 20pt !important; }
       .proj-details > summary::after { display: none !important; }
@@ -1147,7 +1133,7 @@
       </div>
       <div class="proj-preview">
         <div class="browser-window" style="padding-top: 0;">
-          <img src="images/planslot.png" alt="PlanSlot 사이트 미리보기" loading="lazy">
+          <img src="images/planslot.png" alt="PlanSlot 사이트 미리보기">
         </div>
       </div>
       <div class="project-body">
@@ -1369,7 +1355,7 @@
       </div>
       <div class="proj-preview">
         <div class="browser-window" style="padding-top: 0;">
-          <img src="images/sports.png" alt="AI.MATCH 사이트 미리보기" loading="lazy">
+          <img src="images/sports.png" alt="AI.MATCH 사이트 미리보기">
         </div>
       </div>
       <div class="project-body">
@@ -1668,14 +1654,6 @@
 </footer>
 
 <script>
-  // Scroll reveal
-  const els = document.querySelectorAll('.rv');
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
-    });
-  }, { threshold: 0.1 });
-  els.forEach(el => io.observe(el));
   // Ensure details are open on print
   function openAllDetailsForPrint() {
     document.querySelectorAll('details').forEach(d => d.setAttribute('open', 'true'));
