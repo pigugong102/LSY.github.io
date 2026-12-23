@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>이상엽 — Backend Developer</title>
-  <meta name="description" content="백엔드 개발자 이상엽의 포트폴리오 · PlanSlot · Sports-predict-live">
+  <meta name="description" content="백엔드 개발자 이상엽의 포트폴리오 · PlanSlot · AI.MATCH · AlignCare">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -24,6 +24,7 @@
       --accent2: #1a4fd4;      /* electric blue */
       --accent-light: #fdf0eb;
       --accent2-light: #eef2fd;
+      --gray:    #f7f6f2;
       --sans: 'Pretendard Variable', Pretendard, 'DM Sans', -apple-system, sans-serif;
       --mono: 'DM Mono', monospace;
       --ease: cubic-bezier(.22,1,.36,1);
@@ -251,26 +252,159 @@
       font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.5;
     }
 
+    .profile-header {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+    @media(max-width:500px) {
+      .profile-header { flex-direction: column; align-items: flex-start; }
+    }
+    .profile-photo {
+      width: 112px;
+      aspect-ratio: 413 / 531;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      flex: none;
+      background: #fff;
+    }
+    .profile-tagline {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+
+    .about-story-box {
+      margin-top: 20px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .story-hero {
+      padding: 36px 36px 32px;
+      border-bottom: 1px solid var(--line);
+    }
+    .story-headline {
+      font-size: clamp(20px, 2.3vw, 25px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      line-height: 1.38;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .story-intro {
+      font-size: 14.5px;
+      color: var(--sub);
+      line-height: 1.8;
+      max-width: none;
+    }
+    .br-desktop { display: inline; }
+    .story-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--line);
+      gap: 1px;
+    }
+    @media(max-width:860px) {
+      .story-split { grid-template-columns: 1fr; }
+      .story-hero, .story-col { padding: 28px 24px; }
+      .br-desktop { display: none; }
+    }
+    .story-col {
+      background: var(--surface);
+      padding: 32px 36px;
+    }
+    .strength-items {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .strength-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .strength-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      padding-top: 3px;
+      flex: none;
+    }
+    .strength-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .strength-desc {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+    .evidence-items {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .evidence-card {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .evidence-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .evidence-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--accent);
+    }
+    .evidence-tag.blue {
+      color: var(--accent2);
+    }
+    .evidence-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .evidence-desc {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.65;
+    }
+
     /* ─── TECH STACK ──────────────────────────────────────── */
     .tech-layout {
       margin-top: 60px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 2px;
       background: var(--line);
       border: 1px solid var(--line);
       border-radius: 16px;
       overflow: hidden;
     }
-    @media(max-width: 900px) {
-      .tech-layout { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media(max-width: 500px) {
+    @media(max-width: 760px) {
       .tech-layout { grid-template-columns: 1fr; }
     }
     .tech-cell {
       background: var(--surface);
-      padding: 28px 26px;
+      padding: 28px 30px;
       transition: background .2s;
     }
     .tech-cell:hover { background: var(--bg); }
@@ -280,6 +414,36 @@
       margin-bottom:14px;
     }
     .tech-tags { display:flex; flex-wrap:wrap; gap:6px; }
+    .tech-usage {
+      list-style: none;
+      padding: 16px 0 0;
+      margin: 18px 0 0;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tech-usage li {
+      font-size: 13.5px;
+      color: var(--sub);
+      line-height: 1.6;
+      padding-left: 14px;
+      position: relative;
+    }
+    .tech-usage li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--accent2);
+    }
+    .tech-usage li b {
+      color: var(--ink);
+      font-weight: 600;
+    }
     .tech-tag {
       display: inline-flex; align-items: center; gap: 5px;
       padding: 5px 11px; border-radius:4px;
@@ -537,6 +701,78 @@
     }
     .image-modal-close:hover { color:#ddd; }
 
+    /* ─── SUB PROJECT & VISION ────────────────────────────── */
+    .sub-proj-header {
+      margin-top: 72px;
+      margin-bottom: 24px;
+    }
+    .sub-proj-heading {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--ink);
+    }
+    .project-block.sub-project {
+      margin-top: 0;
+    }
+    .project-block.sub-project .project-header {
+      padding: 28px 36px;
+    }
+    .project-block.sub-project .proj-title {
+      font-size: clamp(26px, 3.5vw, 36px);
+    }
+    .project-block.sub-project .proj-desc-cell,
+    .project-block.sub-project .proj-stack-cell {
+      padding: 28px 36px;
+    }
+    @media(max-width:640px) {
+      .project-block.sub-project .project-header,
+      .project-block.sub-project .proj-desc-cell,
+      .project-block.sub-project .proj-stack-cell {
+        padding: 24px 20px;
+      }
+    }
+
+    .vision-grid {
+      margin-top: 52px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    @media(max-width:860px) {
+      .vision-grid { grid-template-columns: 1fr; }
+    }
+    .vision-card {
+      background: var(--surface);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .vision-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: .08em;
+    }
+    .vision-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+    .vision-body {
+      font-size: 14px;
+      color: var(--sub);
+      line-height: 1.8;
+    }
+
     /* ─── CONTACT FOOTER ──────────────────────────────────── */
     .contact-footer {
       background: var(--ink);
@@ -589,9 +825,23 @@
       section { padding: 16pt 0; }
       .wrap { padding: 0; max-width:100%; }
 
-      .about-layout, .tech-layout {
+      .about-layout, .about-story-box, .tech-layout, .vision-grid {
         border-radius: 6px;
       }
+      .profile-photo { width: 80px; }
+      .about-cell, .tech-cell, .vision-card { padding: 14pt 16pt; }
+      .about-story-box { margin-top: 10pt; }
+      .story-hero, .story-col { padding: 14pt 16pt; }
+      .story-split { grid-template-columns: 1fr 1fr; }
+      .story-headline { font-size: 12pt; margin-bottom: 6pt; }
+      .story-intro, .strength-desc, .evidence-desc { font-size: 8.5pt; line-height: 1.5; }
+      .strength-title, .evidence-title { font-size: 9pt; }
+      .evidence-card { padding: 8pt 10pt; break-inside: avoid; }
+      .vision-grid { grid-template-columns: repeat(3, 1fr); margin-top: 14pt; }
+      .tech-layout { grid-template-columns: repeat(2, 1fr); margin-top: 16pt; }
+      .tech-usage li, .vision-body { font-size: 8.5pt; line-height: 1.5; }
+      .story-hero, .story-col, .tech-cell, .vision-card, .sub-project { break-inside: avoid; }
+      .sub-proj-header { margin-top: 20pt; margin-bottom: 10pt; }
       .project-block {
         break-inside: auto;
         border-radius: 6px;
@@ -653,6 +903,7 @@
       <a href="#about" class="nav-link">소개</a>
       <a href="#skills" class="nav-link">기술 스택</a>
       <a href="#projects" class="nav-link">프로젝트</a>
+      <a href="#vision" class="nav-link">성장 방향</a>
     </div>
   </div>
 </nav>
@@ -681,7 +932,7 @@
   </div>
   <div class="hero-right rv d2">
     <div class="hero-stat">
-      <div class="hero-stat-num">2<span>+</span></div>
+      <div class="hero-stat-num">3</div>
       <div class="hero-stat-label">프로젝트</div>
     </div>
     <div class="hero-stat">
@@ -704,9 +955,15 @@
 
     <div class="about-layout rv d1">
       <div class="about-cell">
-        <div class="about-cell-label">이름</div>
-        <div class="about-name">이상엽 <span style="font-size:15px; font-weight:600; color:var(--sub); margin-left:4px; letter-spacing:0;">(LEE SANG YEOP)</span></div>
-        <div class="about-role">Backend Developer</div>
+        <div class="about-cell-label">프로필</div>
+        <div class="profile-header">
+          <img src="images/profile.jpg" alt="이상엽 프로필 사진" class="profile-photo">
+          <div>
+            <div class="about-name">이상엽 <span style="font-size:14px; font-weight:600; color:var(--sub); margin-left:4px; letter-spacing:0;">(LEE SANG YEOP)</span></div>
+            <div class="about-role">Backend Developer</div>
+            <p class="profile-tagline">로그와 데이터로 원인을 분석하고<br>안정적인 백엔드 구조를 고민하는 개발자</p>
+          </div>
+        </div>
         <div class="contact-rows" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line);">
           <div class="contact-row">
             <span class="contact-row-label">이메일</span>
@@ -721,6 +978,7 @@
             <span class="contact-row-value" style="display:flex; flex-direction:column; gap:4px;">
               <a href="https://github.com/Clutch-team-project/Sports-predict-live/tree/develop" target="_blank" style="color:var(--accent2);">[AI.MATCH] GitHub - Clutch-team-project</a>
               <a href="https://github.com/endy7540/PlanSlot/tree/develop" target="_blank" style="color:var(--accent2);">[PlanSlot] GitHub - endy7540</a>
+              <a href="https://github.com/pigugong102/SCV-CORE" target="_blank" style="color:var(--accent2);">[SCV-CORE] GitHub - pigugong102</a>
             </span>
           </div>
         </div>
@@ -738,7 +996,7 @@
           </div>
           <div class="info-item">
             <span class="info-item-label">학력</span>
-            <span class="info-item-value">인덕대학교 컴퓨터전자공학과</span>
+            <span class="info-item-value">인덕대학교 컴퓨터전자공학과 (3.98 / 4.5 · 졸업예정)</span>
           </div>
           <div class="info-item">
             <span class="info-item-label">자격증</span>
@@ -746,11 +1004,70 @@
           </div>
           <div class="info-item">
             <span class="info-item-label">교육</span>
-            <span class="info-item-value">AI 에이전트 클라우드·보안코딩 개발자 양성</span>
+            <span class="info-item-value">AI 에이전트 · 클라우드 보안코딩 개발자 양성 (대우능력개발원)</span>
           </div>
           <div class="info-item">
             <span class="info-item-label">대표 프로젝트</span>
-            <span class="info-item-value">PlanSlot<br>AI.MATCH</span>
+            <span class="info-item-value">PlanSlot · AI.MATCH · AlignCare (SCV-CORE)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTRO / STRENGTHS / VALUES -->
+    <div class="about-story-box rv d2">
+      <div class="story-hero">
+        <div class="about-cell-label" style="border-bottom:none; padding-bottom:0; margin-bottom:12px;">INTRODUCTION &amp; VALUES · 소개 및 개발 가치관</div>
+        <h3 class="story-headline">오류가 발생해도 사용자 경험과 데이터 정합성이 <span style="color:var(--accent);">흔들리지 않는 백엔드</span>를 만듭니다.</h3>
+        <p class="story-intro">
+          Java와 Spring 생태계를 중심으로 안정적이고 확장 가능한 백엔드 서비스를 설계합니다. 대우능력개발원에서 클라우드·보안 코딩 과정을<br class="br-desktop">
+          이수하며 예외 상황과 취약점을 사전에 방어하는 개발 습관을 길렀으며, 추측보다 로그와 데이터로 원인을 검증하는 방식을 지향합니다.
+        </p>
+      </div>
+      <div class="story-split">
+        <div class="story-col">
+          <div class="about-cell-label">STRENGTHS · 핵심 강점</div>
+          <div class="strength-items">
+            <div class="strength-item">
+              <div class="strength-num">01</div>
+              <div>
+                <div class="strength-title">로그·데이터 기반 원인 추적</div>
+                <p class="strength-desc">문제가 생기면 추측으로 코드를 고치기보다 SQL 로그와 실행 지표를 먼저 확인해 근본 원인을 찾아냅니다.</p>
+              </div>
+            </div>
+            <div class="strength-item">
+              <div class="strength-num">02</div>
+              <div>
+                <div class="strength-title">장애를 전제로 한 방어적 설계</div>
+                <p class="strength-desc">외부 API나 네트워크는 언제든 실패할 수 있다고 가정하고, 핵심 기능이 멈추지 않도록 흐름을 분리해 설계합니다.</p>
+              </div>
+            </div>
+            <div class="strength-item">
+              <div class="strength-num">03</div>
+              <div>
+                <div class="strength-title">설계부터 검증까지 문서화 협업</div>
+                <p class="strength-desc">요구사항·API 명세·ERD·테스트케이스를 직접 정리하며 팀 전체가 같은 기준으로 개발할 수 있게 맞춥니다.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="story-col">
+          <div class="about-cell-label">EVIDENCE · 가치관 기반 근거</div>
+          <div class="evidence-items">
+            <div class="evidence-card">
+              <div class="evidence-head">
+                <span class="evidence-tag blue">PlanSlot</span>
+                <span class="evidence-title">외부 캘린더 연동 데이터 정합성 유지</span>
+              </div>
+              <p class="evidence-desc">토큰 만료·네트워크 오류에도 로컬 DB와 구글 캘린더가 어긋나지 않도록 Refresh Token 자동 재발급과 실패 로그 기록 구조를 적용했습니다.</p>
+            </div>
+            <div class="evidence-card">
+              <div class="evidence-head">
+                <span class="evidence-tag">AI.MATCH</span>
+                <span class="evidence-title">외부 AI 장애로부터 핵심 기능 분리</span>
+              </div>
+              <p class="evidence-desc">외부 AI API 지연·한도 초과 시에도 게시글 등록이 중단되지 않도록 비동기 처리와 예외 복구 파이프라인을 구축했습니다.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -760,7 +1077,7 @@
     <div id="skills" style="margin-top:56px; scroll-margin-top:80px;" class="rv d2">
       <div class="s-label">SKILLS</div>
       <h2 class="s-title">기술 스택</h2>
-      <p class="s-desc">프로젝트에 활용하는 핵심 기술과 도구들입니다.</p>
+      <p class="s-desc">프로젝트에 활용하는 핵심 기술과 실제 적용 경험입니다.</p>
     </div>
     <div class="tech-layout rv d3">
       <div class="tech-cell">
@@ -769,44 +1086,65 @@
           <span class="tech-tag emp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" alt="">Java</span>
           <span class="tech-tag emp"><img src="https://cdn.simpleicons.org/springboot/6DB33F" alt="">Spring Boot</span>
           <span class="tech-tag emp"><img src="https://cdn.simpleicons.org/springsecurity/6DB33F" alt="">Spring Security</span>
-          <span class="tech-tag"><img src="https://cdn.simpleicons.org/spring/6DB33F" alt="">WebFlux</span>
+          <span class="tech-tag">JPA</span>
           <span class="tech-tag">QueryDSL</span>
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/jsonwebtokens/111110" alt="">JWT &middot; OAuth 2.0</span>
+          <span class="tech-tag">WebSocket</span>
+          <span class="tech-tag"><img src="https://cdn.simpleicons.org/spring/6DB33F" alt="">WebFlux</span>
         </div>
+        <ul class="tech-usage">
+          <li><b>Spring Boot · JPA · QueryDSL:</b> 60여 개 REST API 설계, QueryDSL 동적 다중 검색·일간 인기글 집계, @BatchSize 및 IN 쿼리 일괄 조회로 N+1 문제 해결</li>
+          <li><b>Spring Security · JWT · OAuth 2.0:</b> 이메일 본인 인증(5분 제한) 회원가입, 구글·카카오 소셜 로그인, Refresh Token 재발급 및 관리자(ROLE_ADMIN) 접근 제어</li>
+          <li><b>@Async · WebSocket · WebFlux:</b> 실시간 그룹 채팅·경기 중계 스트리밍 연동 및 비동기 AI 검수·예외 Fallback 파이프라인 구현</li>
+        </ul>
       </div>
       <div class="tech-cell">
         <div class="tech-cell-cat">Database &amp; Infra</div>
         <div class="tech-tags">
           <span class="tech-tag emp"><img src="https://cdn.simpleicons.org/mariadb/003545" alt="">MariaDB</span>
-          <span class="tech-tag emp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="">AWS</span>
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/mysql/4479A1" alt="">MySQL</span>
           <span class="tech-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/oracle/oracle-original.svg" alt="">Oracle</span>
           <span class="tech-tag">MyBatis</span>
+          <span class="tech-tag emp"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg" alt="">AWS</span>
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/linux/FCC624" alt="">Linux</span>
         </div>
+        <ul class="tech-usage">
+          <li><b>MariaDB · MySQL · Oracle:</b> 정규화 기반 다대다 ERD·테이블 설계, Soft Delete(deletedAt) 데이터 보존 및 인덱스 고려 쿼리 작성</li>
+          <li><b>AWS · Linux:</b> EC2 Linux 환경에 Spring Boot 서비스 배포·운영 및 서버 로그 기반 장애 추적 (PlanSlot, AI.MATCH)</li>
+        </ul>
       </div>
       <div class="tech-cell">
         <div class="tech-cell-cat">AI &amp; LLM</div>
         <div class="tech-tags">
           <span class="tech-tag emp"><img src="https://cdn.simpleicons.org/spring/6DB33F" alt="">Spring AI</span>
+          <span class="tech-tag emp"><img src="images/chatgpt.svg" alt="">OpenAI API</span>
           <span class="tech-tag emp"><img src="images/claude.svg" alt="">Claude API</span>
           <span class="tech-tag">RAG</span>
           <span class="tech-tag">MCP</span>
-          <span class="tech-tag"><img src="images/chatgpt.svg" alt="">ChatGPT API</span>
           <span class="tech-tag">Vector DB</span>
-          <span class="tech-tag">Embedding &amp; Search</span>
         </div>
+        <ul class="tech-usage">
+          <li><b>OpenAI API (GPT-4o-mini):</b> @Async 비동기 욕설 필터링 클린봇 구현 및 429/5xx 예외 재시도·Fallback 처리 (AI.MATCH)</li>
+          <li><b>Claude API:</b> 홈페이지 실시간 AI 챗봇 및 채팅 작성 시각을 반영한 프롬프트 개선으로 모임 일정 요약·추천 구현 (PlanSlot)</li>
+          <li><b>Spring AI · RAG · MCP · Vector DB:</b> 교육 과정 중 생성형 AI 백엔드 연동, 임베딩·벡터 검색 기반 RAG 및 에이전트 구조 실습</li>
+        </ul>
       </div>
       <div class="tech-cell">
-        <div class="tech-cell-cat">Frontend &amp; Etc</div>
+        <div class="tech-cell-cat">Frontend, Vision &amp; Tools</div>
         <div class="tech-tags">
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="">HTML5</span>
           <span class="tech-tag"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="">CSS3</span>
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="">JavaScript</span>
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/thymeleaf/005F0F" alt="">Thymeleaf</span>
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/python/111110" alt="">Python</span>
+          <span class="tech-tag">C</span>
           <span class="tech-tag"><img src="https://cdn.simpleicons.org/git/F05032" alt="">Git</span>
         </div>
+        <ul class="tech-usage">
+          <li><b>Thymeleaf · HTML/CSS/JS:</b> 서버 사이드 템플릿 렌더링 및 동적 이벤트·모달 화면 연동</li>
+          <li><b>Python · C:</b> OpenCV·MediaPipe·ONNX Runtime 기반 실시간 자세 판별 엔진 및 Flask 스트리밍 연동(AlignCare), 크롤링 보조(AI.MATCH), 시스템 기초 로직 구현</li>
+          <li><b>Git:</b> 브랜치 전략(develop/feature) 기반 4인 팀 협업 및 형상 관리</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -828,7 +1166,7 @@
       <div class="project-header">
         <div>
           <div class="proj-title">PlanSlot</div>
-          <div class="proj-subtitle">그룹 일정 관리 플랫폼 &nbsp;·&nbsp; 4인 팀</div>
+          <div class="proj-subtitle">그룹 일정 관리 플랫폼 &nbsp;·&nbsp; 4인 팀 &nbsp;·&nbsp; 2026.07</div>
         </div>
         <div style="text-align: right; font-size: 13.5px; color: var(--sub); line-height: 1.6;">
           <div style="margin-bottom: 6px;"><a href="http://13.209.22.21.nip.io:8181/planslot" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">http://13.209.22.21.nip.io:8181/planslot</a></div>
@@ -1050,7 +1388,7 @@
       <div class="project-header">
         <div>
           <div class="proj-title">AI.MATCH</div>
-          <div class="proj-subtitle">스포츠 실시간 예측 커뮤니티 &nbsp;·&nbsp; 4인 팀</div>
+          <div class="proj-subtitle">스포츠 실시간 예측 커뮤니티 &nbsp;·&nbsp; 4인 팀 &nbsp;·&nbsp; 2026.05 ~ 2026.06</div>
         </div>
         <div style="text-align: right; font-size: 13.5px; color: var(--sub); line-height: 1.6;">
           <div style="margin-bottom: 6px;"><a href="http://43.201.107.175:9090" target="_blank" style="color: var(--accent); font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">http://43.201.107.175:9090</a></div>
@@ -1250,6 +1588,108 @@
       </details>
     </div>
 
+    <!-- SUB PROJECT -->
+    <div class="sub-proj-header rv d2">
+      <div class="s-label">SUB PROJECT</div>
+      <h3 class="sub-proj-heading">학과 서브 프로젝트</h3>
+    </div>
+
+    <div class="project-block sub-project rv d3">
+      <div class="project-header">
+        <div>
+          <div class="proj-title">AlignCare (SCV-CORE)</div>
+          <div class="proj-subtitle">AI 기반 실시간 자세 교정 모니터링 시스템 &nbsp;·&nbsp; 4인 팀 &nbsp;·&nbsp; 2026.10 ~ 2026.11</div>
+        </div>
+        <span class="proj-badge blue">학과 프로젝트 · AI 비전 코어</span>
+      </div>
+      <div class="project-body">
+        <div class="proj-desc-cell">
+          <p class="proj-desc">
+            웹캠 영상과 하드웨어 센서를 결합해 거북목과 상체 기울기를 실시간으로 감지하고,
+            자세 점수화·통계·교정 알림을 제공하는 <strong>컴퓨터전자공학과 팀 프로젝트</strong>입니다.
+            Python AI 비전 엔진 개발과 다중 PC 배포 환경 구성을 담당했습니다.
+          </p>
+          <div class="feature-list">
+            <div class="feature-item">
+              <div class="fi-marker blue"><div class="fi-marker-inner"></div></div>
+              <div><b>실시간 자세 판별 AI 엔진:</b> OpenCV·MediaPipe·ONNX Runtime(RTMPose) 기반으로 관절·얼굴 키포인트를 추적해 거북목과 어깨 들림을 분리 판별</div>
+            </div>
+            <div class="feature-item">
+              <div class="fi-marker blue"><div class="fi-marker-inner"></div></div>
+              <div><b>스트리밍 및 백엔드·센서 연동:</b> Flask MJPEG 실시간 영상 스트리밍, ESP32 블루투스 센서 교차 검증 및 Spring Boot·Firebase 자세 로그/통계 API 연동</div>
+            </div>
+            <div class="feature-item">
+              <div class="fi-marker blue"><div class="fi-marker-inner"></div></div>
+              <div><b>단독 실행파일 패키징 및 배포 자동화:</b> PyInstaller 비전 코어(scv-core.exe) 패키징, 한글 경로 실행 시 MediaPipe 캐시 우회 로직 및 다중 PC 배포 스크립트(package-app.bat) 구성</div>
+            </div>
+          </div>
+        </div>
+        <div class="proj-stack-cell">
+          <div class="proj-stack-label">기술 스택</div>
+          <div class="proj-tags">
+            <span class="proj-tag">Python</span>
+            <span class="proj-tag">OpenCV</span>
+            <span class="proj-tag">MediaPipe</span>
+            <span class="proj-tag">ONNX Runtime</span>
+            <span class="proj-tag">Flask</span>
+            <span class="proj-tag">Spring Boot</span>
+            <span class="proj-tag">Java 17</span>
+            <span class="proj-tag">MariaDB</span>
+            <span class="proj-tag">Firebase</span>
+            <span class="proj-tag">ESP32</span>
+            <span class="proj-tag">PyInstaller</span>
+          </div>
+          <div class="proj-stack-label">링크</div>
+          <div class="proj-link-btns">
+            <a href="https://github.com/pigugong102/SCV-CORE" target="_blank" class="proj-link-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- VISION -->
+<section id="vision">
+  <div class="wrap">
+    <div class="rv">
+      <div class="s-label">GROWTH &amp; VISION</div>
+      <h2 class="s-title">앞으로의 성장 방향</h2>
+      <p class="s-desc">프로젝트에서 쌓은 역량을 기반으로 다음과 같이 성장하겠습니다.</p>
+    </div>
+
+    <div class="vision-grid rv d1">
+      <div class="vision-card">
+        <div class="vision-num">01</div>
+        <h3 class="vision-title">도메인 이해와 공학적 기본기 확립</h3>
+        <p class="vision-body">
+          입사 직후 사내 코딩 컨벤션, Git 브랜치 전략, 서비스 도메인의 핵심 비즈니스 로직을 빠르게 파악해 즉시 단위 업무에 기여하겠습니다.
+          정보처리산업기사와 SQLD 자격을 마무리하고 꾸준한 학습으로 데이터베이스와 백엔드 아키텍처의 공학적 기본기를 탄탄히 다지겠습니다.
+        </p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-num">02</div>
+        <h3 class="vision-title">고가용성 아키텍처와 보안 코딩 역량 고도화</h3>
+        <p class="vision-body">
+          @Async 비동기 처리와 N+1 쿼리 최적화 경험을 바탕으로, 서비스 규모 확장에 대응할 수 있는 분산 캐싱·메시지 큐 기반의 고가용성 설계 역량을 키우겠습니다.
+          또한 보안 코딩 교육 경험을 살려 AI 활용 코드의 보안 취약점까지 스스로 분석·방어하는 안정적인 백엔드를 구축하겠습니다.
+        </p>
+      </div>
+      <div class="vision-card">
+        <div class="vision-num">03</div>
+        <h3 class="vision-title">문서화와 코드 리뷰로 신뢰받는 협업</h3>
+        <p class="vision-body">
+          요구사항 정의서부터 API 명세서·ERD·테스트케이스까지 직접 작성해 본 경험을 토대로, 유지보수하기 좋은 코드와 명확한 기술 문서화를 실천하겠습니다.
+          적극적인 코드 리뷰와 소통으로 팀의 개발 생산성과 기술적 신뢰도를 높이는 개발자로 성장하겠습니다.
+        </p>
+      </div>
+    </div>
   </div>
 </section>
 
